@@ -1,0 +1,230 @@
+{
+  "name": "Sprints Learner Success Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "learner-query",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "b33aae69-acb8-5e55-9075-5dab1b80b003",
+      "name": "Learner Query Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
+      "webhookId": "learner-query-sprints"
+    },
+    {
+      "parameters": {
+        "jsCode": "const q = $input.first().json.body || $input.first().json;\nreturn [{ json: { query: q.query, learner_id: q.learner_id || null, t0: Date.now() } }];"
+      },
+      "id": "5c3a9688-a801-5496-b1b1-5b801ee36bb7",
+      "name": "Start Timer",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:5000/analyze",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ query: $json.query }) }}",
+        "options": {
+          "timeout": 2500
+        }
+      },
+      "id": "72fcd809-8aeb-5f5b-a18a-31b1bc7e1518",
+      "name": "Analyze Sentiment (TextBlob)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.escalate }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "65bfacbc-0971-5131-a8e5-c617b28b2f8a",
+      "name": "Negative or Distress?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        660,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const a = $input.first().json; const s = $('Start Timer').first().json;\nreturn [{ json: { learner_id: s.learner_id, query: s.query, route: 'human_operator', sentiment: a.polarity, label: a.label, reason: a.reason, entities: a.entities, message: 'Your message has been escalated to a human support operator who will contact you shortly.', latency_ms: Date.now() - s.t0 } }];"
+      },
+      "id": "af53a943-200e-5336-a2ff-55543b1a5be4",
+      "name": "Escalate to Human Operator",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        900,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:5000/retrieve",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ query: $('Start Timer').first().json.query }) }}",
+        "options": {
+          "timeout": 2500
+        }
+      },
+      "id": "c074b275-a9de-508b-b773-c54ec19a28b6",
+      "name": "Retrieve Curriculum Answer (RAG)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        900,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const r = $input.first().json.results; const a = $('Analyze Sentiment (TextBlob)').first().json; const s = $('Start Timer').first().json;\nreturn [{ json: { learner_id: s.learner_id, query: s.query, route: 'rag_agent', sentiment: a.polarity, label: a.label, entities: a.entities, answer: r[0].answer, matched_question: r[0].question, confidence: r[0].score, latency_ms: Date.now() - s.t0 } }];"
+      },
+      "id": "285d4f87-10bb-5d2f-95af-e0692ad79006",
+      "name": "Compose Agent Answer",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json) }}",
+        "options": {}
+      },
+      "id": "77a1c8a9-8ae3-59b4-b729-3d9c3363972d",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1340,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Learner Query Webhook": {
+      "main": [
+        [
+          {
+            "node": "Start Timer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start Timer": {
+      "main": [
+        [
+          {
+            "node": "Analyze Sentiment (TextBlob)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyze Sentiment (TextBlob)": {
+      "main": [
+        [
+          {
+            "node": "Negative or Distress?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Negative or Distress?": {
+      "main": [
+        [
+          {
+            "node": "Escalate to Human Operator",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Retrieve Curriculum Answer (RAG)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Retrieve Curriculum Answer (RAG)": {
+      "main": [
+        [
+          {
+            "node": "Compose Agent Answer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Escalate to Human Operator": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compose Agent Answer": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "1",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  }
+}

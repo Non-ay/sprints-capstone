@@ -1,0 +1,15 @@
+%% Entity-Relationship Diagram (Mermaid syntax - paste into mermaid.live to render)
+erDiagram
+    COHORTS ||--o{ LEARNERS : "enrols"
+    LEARNERS ||--o{ GRADES : "earns"
+    COURSE_MODULES ||--o{ GRADES : "assessed_in"
+    LEARNERS ||--o{ FORUM_FEEDBACK : "writes"
+    LEARNERS ||--o{ SUPPORT_TICKETS : "opens"
+    LEARNERS ||--o{ RISK_PREDICTIONS : "is_scored"
+    RISK_PREDICTIONS { int prediction_id PK  text learner_id FK  real risk_probability  int risk_flag  real seq_risk_probability  int seq_flag  int subtle_disengagement  int silent_risk  text top_drivers  real sentiment  text recommended_action }
+    COHORTS { int cohort_id PK  text governorate }
+    LEARNERS { text learner_id PK  int cohort_id FK  int dropped_out }
+    COURSE_MODULES { int module_id PK  int week_no  text module_name  text module_type }
+    GRADES { int grade_id PK  text learner_id FK  int module_id FK  real score  int is_imputed }
+    FORUM_FEEDBACK { int feedback_id PK  text learner_id FK  text feedback_text  real sentiment  text entities }
+    SUPPORT_TICKETS { int ticket_id PK  text learner_id FK  text query_text  real sentiment  text routed_to  int latency_ms }

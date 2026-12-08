@@ -1,0 +1,13 @@
+# Changelog of decisions
+- Replaced stored derived columns (avg scores) in the SQL schema by queries; removed duplicated `cohort_city` from `learners` (normalisation).
+- Parse the CSV with the csv module and repair the 2 malformed rows only if surplus fields are empty (fails loudly otherwise).
+- Imputation made label-free after noticing that outcome-aware imputation leaks the target into the features; median statistics are fitted on the train split only.
+- Kept `*_missing` flags as features: missingness is itself a drop-out signal.
+- Used a 70/15/15 stratified split; threshold chosen on validation to keep recall >= 0.85 (false negatives cost more than false positives).
+- LSTM target = final project score; trained only on rows where the project score was really observed.
+- TextBlob runs in a Python service because n8n cannot import Python libraries; n8n handles trigger, routing and response.
+- Synthetic 2,000-row dataset generated because only 25 rows were supplied.
+- After the discovery-call transcript: added per-learner at-risk profiles with a SILENT-RISK flag (behaviour says risk, forum text says nothing), a `risk_predictions` table + `silent_risk_watchlist` query, and `run_agent_demo.py` to push real forum messages through the agent. Demo script reordered to the client's list: schema -> at-risk profiles -> NLP resolving real queries.
+- After reading the exact discovery-call wording ('sequential tracking ... subtle signs of disengagement', 'trained neural models'): the LSTM became multi-task (project score + drop-out risk) and feeds the profiles; a learner flagged only by the LSTM is marked `subtle_disengagement`; added the `subtle_disengagement_watchlist` query.
+- Live test showed TextBlob scoring a plain curriculum question at -0.125, which a single -0.1 threshold escalated to a human. Replaced it with a deliberative rule (distress phrase, strong negative, or mild negative in a statement) shared by the agent and the at-risk profiles.
+- Added `build_walkthrough.py`: a written, evidence-based demo walkthrough (PDF) built from the real run outputs, to submit in place of a recorded demo.

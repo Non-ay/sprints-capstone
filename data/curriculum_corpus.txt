@@ -1,0 +1,52 @@
+Python is the main programming language used across all four sprints of the bootcamp.
+SQL joins combine rows from two tables using a shared key such as learner_id.
+A relational database schema maps learners, cohorts, modules, grades and support tickets.
+The pandas library handles missing data with fillna, interpolate and dropna.
+Imputation replaces missing quiz scores with estimated values such as the median or an interpolated value.
+Matplotlib draws bar charts and line charts to visualise dropout trends across governorates.
+NumPy arrays store numeric data and support fast vectorised operations.
+Supervised learning trains a model on labelled examples to predict a target such as dropout risk.
+A feed-forward neural network passes features through hidden layers with ReLU activations.
+Gradient descent updates the weights of a neural network to minimise the loss function.
+The learning rate controls how large each gradient descent step is.
+Overfitting happens when a model memorises training data and performs badly on the test set.
+The F1 score is the harmonic mean of precision and recall for classification.
+Recall measures how many high risk learners the classifier actually finds, so false negatives matter.
+PyTorch tensors are the core data structure for building and training deep learning models.
+Autograd in PyTorch computes gradients automatically during backpropagation.
+Backpropagation sends the error backwards through the network to compute gradients.
+A recurrent neural network processes a sequence one step at a time and keeps a hidden state.
+The vanishing gradient problem makes it hard for a plain recurrent network to learn long sequences.
+An LSTM adds a cell state and gates to solve the vanishing gradient problem.
+The forget gate in an LSTM decides which parts of the old cell state to discard.
+The input gate decides which new information is written to the LSTM cell state.
+The hidden state of an LSTM summarises the sequence seen so far.
+A latent space is a compressed representation where similar learners are close together.
+Clustering in the latent space reveals behavioural groups such as engaged and disengaged learners.
+Natural language processing turns unstructured forum feedback into structured signals.
+Tokenization splits text into words and lemmatization reduces words to their base form.
+Stop words such as the and is are often removed before building embeddings.
+spaCy provides named entity recognition to extract module names and dates from learner messages.
+Named entity recognition labels spans of text such as a date or a curriculum module.
+NLTK offers classic tools for tokenization, stemming and corpus processing.
+TextBlob returns a polarity score between minus one and plus one for the sentiment of a sentence.
+Negative sentiment in a learner query should be escalated to a human operator.
+Word2Vec learns dense word embeddings by predicting a word from its context or the context from a word.
+The skip-gram model predicts the surrounding words from the centre word and works well on small corpora.
+Gensim is the library used to train Word2Vec and FastText models.
+FastText represents each word as a bag of character n-grams, so it can embed unseen and misspelled words.
+Word2Vec treats each word as an atomic unit and cannot embed words it never saw during training.
+Cosine similarity measures how close two embedding vectors are in direction.
+Retrieval augmented generation fetches relevant documents and gives them to a language model as context.
+A RAG pipeline has three steps: embed the query, retrieve similar documents, and generate an answer.
+n8n is an event-driven workflow automation tool that connects nodes into a pipeline.
+An HTTP webhook node in n8n receives an incoming learner query and starts the workflow.
+The n8n workflow must analyse sentiment and route the query in under three and a half seconds.
+A deliberative agent weighs the sentiment and risk signals before choosing an action.
+Routing logic sends negative tickets to a human operator and curriculum questions to the RAG agent.
+The submission link for each assignment is in the LMS under the module page.
+Late submissions can request an extension from the support desk before the deadline.
+The capstone project combines SQL, machine learning, deep learning and NLP into one agent.
+The kickoff deck explains the acceptance criteria and the grading rubric of the capstone.
+Jupyter notebooks document the end-to-end flow with code, charts and explanations.
+Docker runs a local n8n instance so the workflow can be tested on a laptop.

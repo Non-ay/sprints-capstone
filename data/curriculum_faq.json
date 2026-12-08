@@ -1,0 +1,12 @@
+[
+ {"q": "Where is the submission link for the assignment?", "a": "Each assignment's submission link is on its module page in the LMS, under the 'Submit' tab. Check the due date shown there."},
+ {"q": "Can I get an extension on the capstone project?", "a": "Extensions are requested through the support desk before the deadline; include your learner ID and the reason."},
+ {"q": "Can someone explain the forget gate in an LSTM?", "a": "The forget gate outputs values between 0 and 1 that scale the previous cell state: values near 0 discard old information, values near 1 keep it. It is what lets an LSTM drop early noise and avoid vanishing gradients."},
+ {"q": "How do I handle missing data with pandas?", "a": "Use df.isna() to audit, interpolate() for gaps inside a trend, fillna() with a median for the rest, and keep a missing-flag column so the signal is not lost."},
+ {"q": "Can I use spaCy instead of NLTK?", "a": "Yes. spaCy is the recommended library for named entity recognition in Sprint 4; NLTK is fine for tokenization and corpus utilities."},
+ {"q": "My n8n workflow is failing on the HTTP node", "a": "Check that the URL is reachable from the n8n container (use host.docker.internal on Docker Desktop), that the method is POST, and that the body is sent as JSON."},
+ {"q": "When are the final project grades released?", "a": "Final project grades are published in the LMS after the review window closes; the support desk can confirm the date for your cohort."},
+ {"q": "What is the difference between Word2Vec and FastText?", "a": "Word2Vec learns one vector per whole word; FastText learns vectors for character n-grams and sums them, so it can embed misspelled or unseen words."},
+ {"q": "How does TextBlob sentiment work?", "a": "TextBlob returns a polarity from -1 (negative) to +1 (positive) and a subjectivity score. In this project negative polarity escalates the ticket to a human."},
+ {"q": "The Jupyter notebook server keeps crashing", "a": "Restart the kernel, reduce batch sizes, and make sure you run cells top to bottom. If it keeps crashing, open a ticket with the error log."}
+]

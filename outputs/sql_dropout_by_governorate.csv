@@ -1,0 +1,13 @@
+governorate,learners,dropped,dropout_pct
+Aswan,1,1,100.0
+Ismailia,1,1,100.0
+Minya,1,1,100.0
+Alexandria,4,2,50.0
+Assiut,2,1,50.0
+Giza,3,1,33.3
+Cairo,7,1,14.3
+Mansoura,2,0,0.0
+Fayoum,1,0,0.0
+Port Said,1,0,0.0
+Suez,1,0,0.0
+Tanta,1,0,0.0
